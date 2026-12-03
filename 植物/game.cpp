@@ -42,7 +42,7 @@ public:
 		
 		mainWorld.gameInstance = new GameInstance;	
 		mainWorld.FPSClock = new Timer;
-		GameStatics::OpenLevel("Menu");
+		GameStatics::OpenLevel("Opening");
 		//GameStatics::OpenLevel("Battle");
 
 	

@@ -120,6 +120,15 @@
     <ClInclude Include="MenuLevel.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="AudioManager.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="OpeningUI.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="OpeningLevel.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="coreMinimal.cpp">
@@ -219,6 +228,15 @@
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="MenuLevel.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="AudioManager.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="OpeningUI.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="OpeningLevel.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>

@@ -105,6 +105,10 @@ void ResourceManager::Initialize()
 	Load("vase_glow", "res/images/Menu/VaseGlow.png", 128, 128);
 	Load("tip_help", "res/images/Menu/TipPanel_Help.png", 520, 230);
 	Load("tip_options", "res/images/Menu/TipPanel_Options.png", 520, 230);
+
+	//开场动画
+	Load("logo", "res/images/Logo.png", 564, 564);
+	
 	
 	
 }
