@@ -211,6 +211,10 @@ public:
 		pOwner = owner;
 	}
 	virtual void Destruct();
+
+	//owner 即将被 delete：此时 owner 的虚表还是派生类的，回调里的虚函数派发是安全的。
+	//碰撞体借此在对象“还活着”时广播 EndOverlap（见 Object::NotifyOwnerBeforeDelete）
+	virtual void OnOwnerBeforeDelete() {}
 	
 	//虚析构：Destruct() 中 delete this 时的静态类型是 Component*，
 	//若析构函数非虚，派生类（Collider/SpriteRenderer/LayerInterface）的析构不会执行，
@@ -388,6 +392,13 @@ public:
 
 	//从mainworld中删除对象，销毁对象
 	void Destory();
+
+	//删除前让组件收尾（碰撞体广播 EndOverlap）。
+	//必须在对象还完整时调用：等到 ~Object 里组件析构时虚表已退化成 Object 的，
+	//这时再通过成员函数指针虚调用派生类回调（BaseZombie::EndOverlap 等）会跳到越界的槽位 → 0xC0000005
+	void NotifyOwnerBeforeDelete() {
+		for (auto& com : components) com->OnOwnerBeforeDelete();
+	}
 
 	Vector2D GetLocalPosition()const {return root->GetLocalPosition();};
 	Vector2D GetLocalScale()const {return root->GetLocalScale();};

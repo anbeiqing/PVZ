@@ -9,6 +9,7 @@
 #include"SunFlower.h"
 #include"Zombie.h"
 #include"BattleController.h"
+#include"naiwa.h"
 
 BattleLevel::BattleLevel()
 {
@@ -16,10 +17,10 @@ BattleLevel::BattleLevel()
 	bg0->GetComponentByClass<SpriteRenderer>()->LoadSprite("bg0");
 
 
-	//GameStatics::CreateObject<PeaShooter>(Vector2D(200, 200));
-	//GameStatics::CreateObject<SunFlower>(Vector2D(200, 100));
+	
 	GameStatics::CreateObject<Zombie>(Vector2D(500, 175));
-	//GameStatics::CreateObject<Sun> (Vector2D(200, 0));
+	GameStatics::CreateObject<Naiwa>(Vector2D(500, 125));
+	
 }
 
 void BattleLevel::Update()

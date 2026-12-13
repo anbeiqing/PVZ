@@ -28,6 +28,7 @@ Vector2D BasePlant::GetRenderSize()const
 
 void BasePlant::GetDamage(float dmg)
 {
+	if (blood <= 0)return;//已进入死亡流程，忽略后续伤害（与 BaseZombie::GetDamage 一致）
 	blood -= dmg;
 	Blink();//受击闪烁
 	if (blood <= 0) {

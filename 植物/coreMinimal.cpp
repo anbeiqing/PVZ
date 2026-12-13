@@ -193,6 +193,7 @@ void World::ClearScene()
 	}
 	for (auto& obj : GameObjects_to_delete) {
 		GameObjects.erase(obj);
+		obj->NotifyOwnerBeforeDelete();//先以“存活”状态广播 EndOverlap，再释放内存
 		delete obj;
 		
 	}
@@ -291,6 +292,7 @@ void World::Update()
 	if (currentLevel) currentLevel->Update();
 	for (auto& obj : GameObjects_to_delete) {
 		GameObjects.erase(obj);
+		obj->NotifyOwnerBeforeDelete();//同上：切换关卡批量删除时也要先广播
 		delete obj;
 	}
 	GameObjects_to_delete.clear();

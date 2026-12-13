@@ -4,7 +4,7 @@
 SunFlower::SunFlower()
 {
 	idle.Load("sunflower");
-	idle.SetInterval(0.06f);
+	idle.SetInterval(0.10f);
 	ani->Insert("idle", idle);
 	ani->SetNode("idle");
 	ProduceTimerHandle.Bind(20, [this]() {state = 1;}, true, 7.5);

@@ -2,6 +2,7 @@
 #include"GameStatic.h"
 #include"InputComponent.h"   //IsMouseButtonPressed
 #include<windows.h>          //GetAsyncKeyState
+#include"SpriteRenderer.h"
 
 OpeningUI::OpeningUI()
 {
@@ -11,9 +12,9 @@ OpeningUI::OpeningUI()
 	Logo->AttachTo(rootCanvas);
 	Logo->SetLayoutPattern(LayoutPattern::Center);
 	Logo->SetRelativePosition(Vector2D(0, 0));
-	Logo->SetSize(Vector2D(460, 460));   //原图 564x564，缩一点留边
+	Logo->SetSize(Vector2D(800, 600));  
 	Logo->LoadSprite("logo");
-	Logo->SetTransprancy(0);             //一开始全透明，就是"黑场"
+	Logo->SetTransprancy(1);             //一开始全透明，就是"黑场"
 	Logo->SetLayer(0);
 }
 

@@ -2,6 +2,8 @@
 #include<vector>
 #include<functional>
 
+//事件委托
+
 template <typename R=void,typename... Args>
 class UnicastDelegate
 {

@@ -6,7 +6,7 @@ protected:
 	SpriteRenderer* renderer;
 	class CircleCollider* circle;
 
-	int damage = 10;
+	int damage = 20;
 public:
 	BaseBullet();
 	virtual void BeginPlay();

@@ -24,8 +24,8 @@ protected:
 	Animation die;
 
 	float speed =0.08f;
-	float blood = 100;
-	float damage=2;
+	float blood = 190;
+	float damage=50;
 
 	std::unordered_set<Object*>overlapPlants;
 	BasePlant* eatingPlant;

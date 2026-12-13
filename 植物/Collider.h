@@ -71,6 +71,8 @@ public:
 	virtual void Deactivate()override;
 	enum ColliderShape{Circle,Box};
 	Collider() { mainWorld.GameColliders.insert(this); }
+	//owner 被删除前先把 EndOverlap 广播干净（此刻 owner 还活着，回调安全）
+	virtual void OnOwnerBeforeDelete() override { Clear(); }
 	virtual ~Collider() { mainWorld.GameColliders.erase(this); Clear(); }
 	const std::vector<Object*>& GetCollisions(CollisionType type);
 

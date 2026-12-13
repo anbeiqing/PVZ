@@ -168,8 +168,10 @@
     <ClInclude Include="BasePlant.h" />
     <ClInclude Include="MenuLevel.h" />
     <ClInclude Include="MenuUI.h" />
+    <ClInclude Include="naiwa.h" />
     <ClInclude Include="OpeningLevel.h" />
     <ClInclude Include="OpeningUI.h" />
+    <ClInclude Include="PineApple.h" />
     <ClInclude Include="PeaShooter.h" />
     <ClInclude Include="Pea.h" />
     <ClInclude Include="Platform.h" />
@@ -209,10 +211,12 @@
     <ClCompile Include="Math.cpp" />
     <ClCompile Include="MenuLevel.cpp" />
     <ClCompile Include="MenuUI.cpp" />
+    <ClCompile Include="naiwa.cpp" />
     <ClCompile Include="OpeningLevel.cpp" />
     <ClCompile Include="OpeningUI.cpp" />
     <ClCompile Include="Pea.cpp" />
     <ClCompile Include="PeaShooter.cpp" />
+    <ClCompile Include="PineApple.cpp" />
     <ClCompile Include="ResourceManager.cpp" />
     <ClCompile Include="RigidBody.cpp" />
     <ClCompile Include="SeedUI.cpp" />

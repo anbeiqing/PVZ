@@ -129,6 +129,12 @@
     <ClInclude Include="OpeningLevel.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="naiwa.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="PineApple.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="coreMinimal.cpp">
@@ -237,6 +243,12 @@
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="OpeningLevel.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="naiwa.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="PineApple.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>

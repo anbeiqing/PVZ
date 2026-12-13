@@ -55,7 +55,7 @@ void ResourceManager::Load(std::string name, std::string path, int we, int hi, i
 void ResourceManager::Initialize()
 {
 	//加载图片资源
-	Load("bg0","res/images/bg3.jpg",1400,600);
+	Load("bg0","res/images/bg5.jpg",1400,600);
 	Load("sun", "res/animations/bullets/sun.png", 483, 160, 12, 2, 6);
 	
 
@@ -66,6 +66,10 @@ void ResourceManager::Initialize()
 	Load("wallnut", "res/animations/plants/wallnut.png", 483, 480, 32, 6, 6);
 	Load("wallnut_1", "res/animations/plants/wallnut_1.png", 65, 803, 11, 11, 1);
 	Load("wallnut_2", "res/animations/plants/wallnut_2.png", 483, 480, 32, 6, 6);
+	Load("peashooter", "res/animations/plants/peashooter.png", 483, 320, 24, 4, 6);
+	Load("sunflower", "res/animations/plants/sunflower.png", 483, 320, 24, 4, 6);
+	Load("pineapple", "res/animations/plants/pineapple.png", 450, 450, 25, 5, 5);
+	Load("pineapple_attack", "res/animations/plants/atlas.png", 360, 360, 16, 4, 4);
 
 	//子弹
 	Load("pea", "res/animations/bullets/pea.png", 28, 28);
@@ -107,7 +111,8 @@ void ResourceManager::Initialize()
 	Load("tip_options", "res/images/Menu/TipPanel_Options.png", 520, 230);
 
 	//开场动画
-	Load("logo", "res/images/Logo.png", 564, 564);
+	Load("logo", "res/images/yuanshen.png", 800, 600);
+	
 	
 	
 	

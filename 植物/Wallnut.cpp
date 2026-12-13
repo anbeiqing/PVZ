@@ -2,7 +2,7 @@
 
 Wallnut::Wallnut()
 {
-	this->blood = 100;
+	this->blood = 4000;
 	idle.Load("wallnut");
 	idle.SetInterval(0.06f);
 	idle1.Load("wallnut_1");
@@ -26,9 +26,9 @@ void Wallnut::BeginPlay()
 void Wallnut::Update()
 {
 	Sprite::Update();
-	if(blood>=60)ani->SetNode("idle");
-	if (blood >= 20&&blood<60)ani->SetNode("idle1");
-	if (blood >= 0&&blood<20)ani->SetNode("idle2");
+	if(blood>=2000)ani->SetNode("idle");
+	if (blood >= 1000&&blood<2000)ani->SetNode("idle1");
+	if (blood >= 0&&blood<1000)ani->SetNode("idle2");
 
 
 }

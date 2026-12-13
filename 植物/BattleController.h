@@ -10,7 +10,7 @@ class BattleController :public Controller {
 
 	Timer SunshineTimerHandle;
 	Timer ShakeTimeHandle;
-	int sunshineNum = 50;//阳光数，初始值对齐原作
+	int sunshineNum = 500;//阳光数，初始值对齐原作
 
 	BasePlant* seedToPlant = nullptr;
 public:

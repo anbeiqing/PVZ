@@ -13,7 +13,7 @@ protected:
 	BoxCollider* box;
 	Animator* ani;
 
-	float blood = 20;
+	float blood = 300;
 	int cost = 0;
 public:
 	BasePlant();
