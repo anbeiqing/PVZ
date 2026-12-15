@@ -25,6 +25,8 @@ public:
 	//virtual void Update();
 	void LoadSprite(std::string name);
 	void Blink(float duration = 0.2f, COLORREF color = BLACK, int level = 60);
+	//对象是否还活着（被删除时 ~Sprite 把标记置 false，定时器回调据此判断 this 是否有效）
+	bool IsAlive()const { return bAlive && *bAlive; }
 
 
 };

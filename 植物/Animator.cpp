@@ -49,7 +49,8 @@ void Animator::SetNode(std::string nodeName)
 {
 	if (aniNode)aniNode->clock.Stop();
 	aniNode = &(animations.find(nodeName)->second);
-	aniNode->clock.Continue();
+	//未激活的组件（拖拽预览中的种子）不要提前播放动画：只有已激活才继续
+	if (bIsEnabled)aniNode->clock.Continue();
 
 }
 

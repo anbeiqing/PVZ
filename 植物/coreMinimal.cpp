@@ -241,7 +241,7 @@ void World::Update()
 	}
 	for (auto it : GameColliders) {
 
-		if (it->GetCollisionMode() == CollisionMode::None)continue;
+		if (it->GetCollisionMode() == CollisionMode::None || !it->IsEnabled())continue;//未激活的碰撞体（如拖拽中的种子）不参与碰撞
 		//用碰撞体的真实包围盒划分格子：圆 = [左上角, 左上角+直径]，矩形 = [左上角, 左上角+尺寸]
 		//（原来给矩形补偿了半尺寸、圆心也减了半径，等于按「中心点±半尺寸」划分，和实际判定用的包围盒对不上）
 		Vector2D pos = it->GetWorldPosition();

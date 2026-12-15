@@ -10,6 +10,7 @@
 #include"Zombie.h"
 #include"BattleController.h"
 #include"naiwa.h"
+#include"LawnGrid.h"
 
 BattleLevel::BattleLevel()
 {
@@ -18,8 +19,9 @@ BattleLevel::BattleLevel()
 
 
 	
-	GameStatics::CreateObject<Zombie>(Vector2D(500, 175));
-	GameStatics::CreateObject<Naiwa>(Vector2D(500, 125));
+	//CreateObject 内部是先 BeginPlay 再 SetLocalPosition，位置相关的行号必须在创建返回后再初始化
+	if (Zombie* zombie = GameStatics::CreateObject<Zombie>(Vector2D(500, 175)))zombie->InitRow();
+	if (Naiwa* naiwa = GameStatics::CreateObject<Naiwa>(Vector2D(500, 125)))naiwa->InitRow();
 	
 }
 
@@ -48,6 +50,7 @@ void BattleLevel::Render()
 
 void BattleLevel::BeginPlay()
 {
+	LawnGrid::Get().Clear();//进入新战斗前清空占位表
 	//控制器会顺带创建相机并登记 mainWorld.mainCamera
 	GameStatics::CreateController<BattleController>();
 }

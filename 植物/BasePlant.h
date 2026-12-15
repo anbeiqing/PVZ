@@ -15,13 +15,22 @@ protected:
 
 	float blood = 300;
 	int cost = 0;
+	int cellCol = -1, cellRow = -1;//种在哪个格子（-1 = 未种下或已释放）
+	bool planted = false;//是否已经真正种下（false = 拖拽预览中，不允许干活）
 public:
 	BasePlant();
 	void GetDamage(float dmg);
 	virtual void BeginPlay()override;
-	void Activate();
+	virtual void Activate();
+	bool IsPlanted()const { return planted; }
+	int GetCellRow()const { return cellRow; }
 	int GetCost()const { return cost; }
 	//当前这一帧的贴图尺寸（跟随光标摆放植物时用来对齐中心点）
 	Vector2D GetRenderSize()const;
+	//落位后记录所在格子
+	void SetCell(int col, int row) { cellCol = col; cellRow = row; }
+	void ClearCell() { cellCol = cellRow = -1; }
+	//特殊植物的网格微调偏移（对象位置单位），默认不偏移
+	virtual Vector2D GetGridOffset()const { return Vector2D(0.f, 0.f); }
 };
 

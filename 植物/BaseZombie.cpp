@@ -1,4 +1,6 @@
 #include "BaseZombie.h"
+#include"LawnGrid.h"
+#include"GameStatic.h"
 
 
 BaseZombie::BaseZombie()
@@ -59,6 +61,10 @@ void BaseZombie::OnOverlap(Collider* overlapComp, Collider* otherComp, Object* o
 	if (blood <= 0)return;//死亡过程中不再啃食
 	if (otherActor == nullptr)return;
 
+	//按行：只啃同一行的植物（植物已种下时 cellRow 有效）
+	BasePlant* plant = Cast<BasePlant>(otherActor);
+	if (plant && lane >= 0 && plant->GetCellRow() >= 0 && plant->GetCellRow() != lane)return;
+
 	overlapPlants.insert(otherActor);
 
 	if (state == ZombieState::Walk)
@@ -89,4 +95,34 @@ void BaseZombie::EndOverlap(Collider* overlapComp, Collider* otherComp, Object* 
 	{
 		eatingPlant = Cast<BasePlant>(*overlapPlants.begin());
 	}	
+}
+
+void BaseZombie::InitRow()
+{
+	//碰撞盒中心（对象坐标）：盒中心图素 y = 2*objY + box本地y + box高/2
+	float centerY = GetLocalPosition().y + (box->GetLocalPosition().y + box->GetSize().y * 0.5f) * 0.5f;
+	int row = LawnGrid::RowOfWorldY(centerY);
+	if (row >= 0)SetLane(row);
+}
+
+void BaseZombie::SetLane(int row)
+{
+	if (row < 0 || row >= LawnGrid::RowCount)return;
+	lane = row;
+	//把碰撞盒中心对齐到该行中线：盒中心图素 y = 2*objY + centerOffset
+	float centerOffset = box->GetLocalPosition().y + box->GetSize().y * 0.5f;
+	float rowCenterPx = LawnGrid::LawnPy + (row + 0.5f) * LawnGrid::CellPxH;
+	SetLocalPosition(Vector2D(GetLocalPosition().x, (rowCenterPx - centerOffset) * 0.5f));
+}
+
+bool BaseZombie::HasZombieInRow(int row, float rightOfX)
+{
+	for (BaseZombie* zombie : GameStatics::FindObjectsOfClass<BaseZombie>()) {
+		if (!zombie || !zombie->IsAlive())continue;
+		if (zombie->lane != row)continue;
+		if (zombie->blood <= 0)continue;//正在播死亡动画的僵尸不再算目标
+		if (zombie->GetWorldPosition().x <= rightOfX)continue;
+		return true;
+	}
+	return false;
 }

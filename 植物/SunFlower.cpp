@@ -7,7 +7,16 @@ SunFlower::SunFlower()
 	idle.SetInterval(0.10f);
 	ani->Insert("idle", idle);
 	ani->SetNode("idle");
-	ProduceTimerHandle.Bind(20, [this]() {state = 1;}, true, 7.5);
+	//产阳光的计时器不在这里绑定：只有真正种下后才开始计时
+}
+
+void SunFlower::Activate()
+{
+	BasePlant::Activate();
+	if (!timerStarted) {
+		timerStarted = true;
+		ProduceTimerHandle.Bind(20, [this]() {state = 1;}, true, 7.5);
+	}
 }
 
 void SunFlower::Update()

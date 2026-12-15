@@ -1,4 +1,5 @@
 #include "BasePlant.h"
+#include"LawnGrid.h"
 
 
 
@@ -11,7 +12,9 @@ BasePlant::BasePlant()
 	box->SetSize({50,75});
 	box->SetType(CollisionType::Plant);//设置为植物类型，僵尸才能与它产生碰撞
 	ani = ConstructComponent<Animator>();
-	
+	//种子刚创建时只是拖拽预览：动画和碰撞先停用，真正种下（Activate）后才开始工作
+	ani->Deactivate();
+	box->Deactivate();
 }
 
 Vector2D BasePlant::GetRenderSize()const
@@ -32,6 +35,7 @@ void BasePlant::GetDamage(float dmg)
 	blood -= dmg;
 	Blink();//受击闪烁
 	if (blood <= 0) {
+		LawnGrid::Get().Release(this);//立刻腾出格子，避免格子里留下悬空指针
 		Destory();
 	}
 }
@@ -43,6 +47,7 @@ void BasePlant::BeginPlay()
 
 void BasePlant::Activate()
 {
+	planted = true;
 	ani->Activate();
 	box->Activate();
 }

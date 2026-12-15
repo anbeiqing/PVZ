@@ -163,6 +163,7 @@
     <ClInclude Include="Delegate.h" />
     <ClInclude Include="GameStatic.h" />
     <ClInclude Include="InputComponent.h" />
+    <ClInclude Include="LawnGrid.h" />
     <ClInclude Include="Math.h" />
     <ClInclude Include="BaseBullet.h" />
     <ClInclude Include="BasePlant.h" />
@@ -208,6 +209,7 @@
     <ClCompile Include="game.cpp" />
     <ClCompile Include="GameStatic.cpp" />
     <ClCompile Include="InputComponent.cpp" />
+    <ClCompile Include="LawnGrid.cpp" />
     <ClCompile Include="Math.cpp" />
     <ClCompile Include="MenuLevel.cpp" />
     <ClCompile Include="MenuUI.cpp" />

@@ -18,9 +18,10 @@ class PineApple :public BasePlant
 	Animation attack;
 
 	std::unordered_set<Object*>overlapZombies;
-	BaseZombie* attackTarget;
+	BaseZombie* attackTarget = nullptr;
 public:
 	PineApple();
+	virtual void Activate() override;
 	virtual void BeginPlay()override;
 	void Update()override;
 

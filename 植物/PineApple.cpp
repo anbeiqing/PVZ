@@ -16,6 +16,13 @@ PineApple::PineApple()
 	box1->SetSize({ 100,80 });
 	box1->SetType(CollisionType::Bullet);//设置类型
 	box1->AddLocalPosition({ 50,0 });
+	box1->Deactivate();//种下前不参与碰撞，避免拖拽预览就攻击僵尸
+}
+
+void PineApple::Activate()
+{
+	BasePlant::Activate();
+	box1->Activate();
 }
 
 void PineApple::BeginPlay()
@@ -39,6 +46,7 @@ void PineApple::Update()
 
 void PineApple::OnOverlap(Collider* overlapComp, Collider* otherComp, Object* otherActor)
 {
+	if (!IsPlanted())return;//拖拽预览中的种子不攻击
 	if (otherComp->GetType() != CollisionType::Zombie)return;
 	if (blood <= 0)return;//死亡过程中不再啃食
 	if (otherActor == nullptr)return;
@@ -55,6 +63,7 @@ void PineApple::OnOverlap(Collider* overlapComp, Collider* otherComp, Object* ot
 
 void PineApple::EndOverlap(Collider* overlapComp, Collider* otherComp, Object* otherActor)
 {
+	if (!IsPlanted())return;
 	if (otherComp->GetType() != CollisionType::Zombie)return;
 	if (blood <= 0)return;
 

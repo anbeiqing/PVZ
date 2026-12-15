@@ -230,6 +230,7 @@ public:
 	virtual void Deactivate();
 
 	bool bIsEnabled = true;//是否激活
+	bool IsEnabled() const { return bIsEnabled; }//供引擎判断是否参与碰撞/播放等
 };
 
 //场景组件，处理场景属性
