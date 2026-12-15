@@ -52,6 +52,23 @@ void ResourceManager::Load(std::string name, std::string path, int we, int hi, i
 }
 
 
+void ResourceManager::LoadFrameFromAnimation(std::string name, std::string animationName, int index)
+{
+	auto it = animationPool.find(animationName);
+	if (it == animationPool.end() || it->second.images == nullptr || it->second.num <= 0)return;
+	if (index < 0 || index >= it->second.num)index = 0;
+	IMAGE* source = it->second.images[index];
+	if (source == nullptr)return;
+
+	int width = source->getwidth();
+	int height = source->getheight();
+	IMAGE* dest = new IMAGE(width, height);
+	DWORD* srcBuffer = GetImageBuffer(source);
+	DWORD* destBuffer = GetImageBuffer(dest);
+	for (int i = 0; i < width * height; i++)destBuffer[i] = srcBuffer[i];
+	imagepool.insert({ name, dest });
+}
+
 void ResourceManager::Initialize()
 {
 	//加载图片资源
@@ -92,10 +109,17 @@ void ResourceManager::Initialize()
 
 
 	Load("guang", "res/animations/zombies/naiwa/guang.png", 1000, 120, 8, 1, 8);
+	//图鉴用僵尸图标：取各动画第 0 帧
+	LoadFrameFromAnimation("zombie_normal", "normalwalk", 0);
+	LoadFrameFromAnimation("zombie_hat", "hatwalk", 0);
+	LoadFrameFromAnimation("zombie_bucket", "bucketwalk", 0);
+	LoadFrameFromAnimation("zombie_naiwa", "naiwa", 0);
 	//种子银行
 	Load("seedbank", "res/images/bar.png", 530, 91);
 	//铲子
 	Load("shovel", "res/images/scoop.png", 80, 80);
+	//图鉴按钮（Menu 下的空白石质按钮）
+	Load("menu_button", "res/images/Menu/button.png", 113, 41);
 	//结算画面
 	Load("failure", "res/images/failure.png", 564, 468);
 	Load("win", "res/images/win.png", 664, 536);

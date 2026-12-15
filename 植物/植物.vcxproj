@@ -173,6 +173,8 @@
     <ClInclude Include="BasePlant.h" />
     <ClInclude Include="MenuLevel.h" />
     <ClInclude Include="MenuUI.h" />
+    <ClInclude Include="AlmanacLevel.h" />
+    <ClInclude Include="AlmanacUI.h" />
     <ClInclude Include="mine.h" />
     <ClInclude Include="naiwa.h" />
     <ClInclude Include="OpeningLevel.h" />
@@ -222,6 +224,8 @@
     <ClCompile Include="Math.cpp" />
     <ClCompile Include="MenuLevel.cpp" />
     <ClCompile Include="MenuUI.cpp" />
+    <ClCompile Include="AlmanacLevel.cpp" />
+    <ClCompile Include="AlmanacUI.cpp" />
     <ClCompile Include="mine.cpp" />
     <ClCompile Include="naiwa.cpp" />
     <ClCompile Include="OpeningLevel.cpp" />

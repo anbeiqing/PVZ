@@ -21,9 +21,8 @@ BattleLevel::BattleLevel()
 
 
 	
-	//CreateObject 内部是先 BeginPlay 再 SetLocalPosition，位置相关的行号必须在创建返回后再初始化
-	if (HatZombie* zombie = GameStatics::CreateObject<HatZombie>(Vector2D(500, 175)))zombie->InitRow();
-	if (Naiwa* naiwa = GameStatics::CreateObject<Naiwa>(Vector2D(500, 125)))naiwa->InitRow();
+	//本局的僵尸全部由 BattleController 的出场表在 15 秒后开始定时生成（共 20 只），
+	//这里不再预先放置僵尸
 	
 }
 

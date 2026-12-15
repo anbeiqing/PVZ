@@ -10,7 +10,7 @@
 
 std::string plantName[] = { "豌豆射手","向日葵","樱桃炸弹","坚果","土豆地雷","菠萝吹雪","大嘴花","双发射手" };
 int plantPrice[] = { 100,50,150,50,25,175,150,200 };
-float coolingTime[] = { 5,5,45,30,3,5,5,5 };
+float coolingTime[] = { 5,5,45,30,30,5,5,5 };
 
 
 SeedUI::SeedUI()

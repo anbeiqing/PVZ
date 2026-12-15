@@ -7,15 +7,20 @@
 #include"LawnGrid.h"
 #include"BaseZombie.h"
 #include"Zombie.h"
+#include"Hatzombie.h"
+#include"Bucketzombie.h"
+#include"naiwa.h"
 #include"BattleResultUI.h"
+#include<utility>
 BattleController::BattleController()
 {
 	BattleUI* ui = GameStatics::CreateUI<BattleUI>();
 	ui->AddToViewport();
 
 	SunshineTimerHandle.Bind(12, this, &BattleController::ProduceSun, true, 7.5);
-	//每隔一段时间放一只僵尸（首只 3 秒后出现）
-	ZombieSpawnHandle.Bind(10.0, this, &BattleController::ProduceZombie, true, 15.0);
+	//开局 15 秒后开始出现僵尸，之后每 3 秒一只；本局共 20 只（15 普通 + 2 路障 + 2 奶娃 + 1 铁桶）
+	BuildSpawnQueue();
+	ZombieSpawnHandle.Bind(SpawnInterval, this, &BattleController::ProduceZombie, true, FirstSpawnDelay);
 }
 
 void BattleController::SetupInputComponent(InputComponent* inputComponent)
@@ -154,13 +159,56 @@ void BattleController::ProduceSun()
 	if (sunshine)sunshine->Fall(Math::RandInt(250, 550));
 }
 
+void BattleController::BuildSpawnQueue()
+{
+	spawnQueue.clear();
+	spawnQueue.reserve(WinKillCount);
+	for (int i = 0; i < 15; ++i)spawnQueue.push_back(ZombieKind::Normal);
+	for (int i = 0; i < 2; ++i)spawnQueue.push_back(ZombieKind::Hat);
+	for (int i = 0; i < 2; ++i)spawnQueue.push_back(ZombieKind::Naiwa);
+	spawnQueue.push_back(ZombieKind::Bucket);
+
+	//洗牌：出场比例固定，顺序随机
+	for (std::size_t i = spawnQueue.size(); i > 1; --i)
+	{
+		std::size_t j = (std::size_t)Math::RandInt(0, (int)i - 1);
+		std::swap(spawnQueue[i - 1], spawnQueue[j]);
+	}
+	spawnIndex = 0;
+}
+
 void BattleController::ProduceZombie()
 {
 	if (battleEnded)return;
-	//在草坪右边缘外随机挑一行生成僵尸；位置 y 由 SetLane 对齐行中线
+	if (spawnIndex >= spawnQueue.size()) {
+		ZombieSpawnHandle.Stop();//全部生成完毕，本局不再刷僵尸
+		return;
+	}
+
+	//按出场表生成对应类型的僵尸，随机挑一行；位置 y 由 SetLane 对齐行中线
 	int row = Math::RandInt(0, LawnGrid::RowCount - 1);
-	if (Zombie* zombie = GameStatics::CreateObject<Zombie>(Vector2D(500, 0)))
-		zombie->SetLane(row);
+	BaseZombie* zombie = nullptr;
+	switch (spawnQueue[spawnIndex])
+	{
+	case ZombieKind::Normal:
+		zombie = GameStatics::CreateObject<Zombie>(Vector2D(500, 0));
+		break;
+	case ZombieKind::Hat:
+		zombie = GameStatics::CreateObject<HatZombie>(Vector2D(500, 0));
+		break;
+	case ZombieKind::Bucket:
+		zombie = GameStatics::CreateObject<BucketZombie>(Vector2D(500, 0));
+		break;
+	case ZombieKind::Naiwa:
+		zombie = GameStatics::CreateObject<Naiwa>(Vector2D(500, 0));
+		break;
+	default:
+		break;
+	}
+	if (zombie)zombie->SetLane(row);
+
+	++spawnIndex;
+	if (spawnIndex >= spawnQueue.size())ZombieSpawnHandle.Stop();//全部生成完毕，本局不再刷僵尸
 }
 
 void BattleController::OnZombieKilled()

@@ -9,6 +9,10 @@ private:
 	void OnAdventureHoverBegin();
 	void OnAdventureHoverEnd();
 	void OnAdventureClicked();
+	//图鉴按钮
+	void OnAlmanacHoverBegin();
+	void OnAlmanacHoverEnd();
+	void OnAlmanacClicked();
 	Vector2D adventureHomePos;
 	//花瓶
 	void SetupVase(Button*& button, Image*& glow, float cx, float cy, float w, float h);
@@ -33,6 +37,8 @@ public:
 	//全屏底图
 	Image* Background = nullptr;
 	Button* Adventure = nullptr;
+	Button* Almanac = nullptr;
+	Text* AlmanacLabel = nullptr;
 
 	Button* Options = nullptr;
 	Button* Help = nullptr;

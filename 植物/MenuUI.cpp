@@ -17,6 +17,21 @@ void MenuUI::OnAdventureClicked()
 	GameStatics::OpenLevel("Battle");
 }
 
+void MenuUI::OnAlmanacHoverBegin()
+{
+	Almanac->SetTransprancy(200);
+}
+
+void MenuUI::OnAlmanacHoverEnd()
+{
+	Almanac->SetTransprancy(255);
+}
+
+void MenuUI::OnAlmanacClicked()
+{
+	GameStatics::OpenLevel("Almanac");
+}
+
 void MenuUI::SetupVase(Button*& button, Image*& glow, float cx, float cy, float w, float h)
 {
 	Vector2D center = Vector2D(cx - WIN_WIDTH * 0.5f, cy - WIN_HEIGHT * 0.5f);
@@ -96,6 +111,26 @@ MenuUI::MenuUI()
 	Adventure->OnMouseHoverBegin.AddDynamic(this, &MenuUI::OnAdventureHoverBegin);
 	Adventure->OnMouseHoverEnd.AddDynamic(this, &MenuUI::OnAdventureHoverEnd);
 	Adventure->OnMousePressedEnd.AddDynamic(this, &MenuUI::OnAdventureClicked);
+
+	//图鉴按钮：冒险石牌下方的石质按钮（res/images/Menu/button.png，113x41）
+	Almanac = AddWidget<Button>();
+	Almanac->AttachTo(rootCanvas);
+	Almanac->SetLayoutPattern(LayoutPattern::Center);
+	Almanac->SetRelativePosition(Vector2D(50 - WIN_WIDTH * 0.5f, 50 - WIN_HEIGHT * 0.5f));
+	Almanac->SetSize(Vector2D(113, 41));
+	Almanac->LoadNormalPicture("menu_button");
+	Almanac->LoadClickPicture("menu_button");
+	Almanac->SetLayer(100);
+	Almanac->OnMouseHoverBegin.AddDynamic(this, &MenuUI::OnAlmanacHoverBegin);
+	Almanac->OnMouseHoverEnd.AddDynamic(this, &MenuUI::OnAlmanacHoverEnd);
+	Almanac->OnMousePressedEnd.AddDynamic(this, &MenuUI::OnAlmanacClicked);
+
+	AlmanacLabel = AddWidget<Text>();
+	AlmanacLabel->AttachTo(rootCanvas);
+	AlmanacLabel->SetLayoutPattern(LayoutPattern::Center);
+	AlmanacLabel->SetRelativePosition(Vector2D(50 - WIN_WIDTH * 0.5f, 50 - WIN_HEIGHT * 0.5f));
+	AlmanacLabel->SetText("$0图鉴", 3);
+	AlmanacLabel->SetLayer(101);
 
 	SetupVase(Options, OptionsGlow, 598, 496, 86, 84);
 	SetupVase(Help, HelpGlow, 668, 505, 56, 84);

@@ -3,6 +3,7 @@
 #include"BattleLevel.h"
 #include"MenuLevel.h"
 #include"OpeningLevel.h"
+#include"AlmanacLevel.h"
 
 GameInstance* GameStatics::GetGameInstance()
 {
@@ -35,6 +36,7 @@ Level* CreateLevelByName(const std::string& levelName)
 	if (levelName == "Menu")return new MenuLevel;
 	if (levelName == "Opening")return new OpeningLevel;
 	if (levelName == "Battle")return new BattleLevel;
+	if (levelName == "Almanac")return new AlmanacLevel;
 	fprintf(stderr, "[OpenLevel] unknown level name: %s\n", levelName.c_str());
 	return nullptr;
 }
