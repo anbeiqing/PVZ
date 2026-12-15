@@ -5,10 +5,12 @@
 #include"SunFlower.h"
 #include"Wallnut.h"
 #include"PineApple.h"
+#include"Doubleshooter.h"
+#include"mine.h"
 
 std::string plantName[] = { "豌豆射手","向日葵","樱桃炸弹","坚果","土豆地雷","菠萝吹雪","大嘴花","双发射手" };
 int plantPrice[] = { 100,50,150,50,25,175,150,200 };
-float coolingTime[] = { 5,5,45,30,30,5,5,5 };
+float coolingTime[] = { 5,5,45,30,3,5,5,5 };
 
 
 SeedUI::SeedUI()
@@ -80,17 +82,23 @@ void SeedUI::ReadyToPlant()
 {
 	if (BattleController* pController = Cast<BattleController>(GameStatics::GetController()))
 	{
+		if (pController->IsBattleEnded())return;//结算画面期间不能再选种子
 		if (CoolingTimerHandle.GetDelay() < coolingTime[number] || pController->GetSunshineNum() < plantPrice[number])return;
+
+		pController->SetShovelMode(false);//拿起种子时收起铲子
 
 		switch (number)
 		{
 		case 0: pController->seedToPlant = GameStatics::CreateObject<PeaShooter>(); break;
 		case 1: pController->seedToPlant = GameStatics::CreateObject<SunFlower>(); break;
 		case 3: pController->seedToPlant = GameStatics::CreateObject<Wallnut>(); break;
+		case 4: pController->seedToPlant = GameStatics::CreateObject<Mine>(); break;
 		case 5: pController->seedToPlant = GameStatics::CreateObject<PineApple>(); break;
+		case 7: pController->seedToPlant = GameStatics::CreateObject<Doubleshooter>(); break;
 		}
 
 		pController->AddSunshineNum(-plantPrice[number]);
+		pController->pendingSeedCost = plantPrice[number];
 		CoolingTimerHandle.Reset();
 	}
 }

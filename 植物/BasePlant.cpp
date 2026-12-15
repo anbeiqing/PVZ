@@ -40,6 +40,14 @@ void BasePlant::GetDamage(float dmg)
 	}
 }
 
+void BasePlant::Dig()
+{
+	if (blood <= 0)return;//已在死亡流程中
+	blood = 0;//标记已死，防止僵尸同一帧再触发一次伤害/销毁
+	LawnGrid::Get().Release(this);//立刻腾出格子
+	Destory();
+}
+
 void BasePlant::BeginPlay()
 {
 	Sprite::BeginPlay();

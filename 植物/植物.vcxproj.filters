@@ -138,6 +138,21 @@
     <ClInclude Include="PineApple.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="BattleResultUI.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Hatzombie.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Bucketzombie.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Doubleshooter.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="mine.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="coreMinimal.cpp">
@@ -255,6 +270,21 @@
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="LawnGrid.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="BattleResultUI.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Hatzombie.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Bucketzombie.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Doubleshooter.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="mine.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>

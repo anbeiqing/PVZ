@@ -15,7 +15,7 @@ PineApple::PineApple()
 	box1->SetAttachTo(root);
 	box1->SetSize({ 100,80 });
 	box1->SetType(CollisionType::Bullet);//设置类型
-	box1->AddLocalPosition({ 50,0 });
+	box1->AddLocalPosition({ 50,10 });
 	box1->Deactivate();//种下前不参与碰撞，避免拖拽预览就攻击僵尸
 }
 

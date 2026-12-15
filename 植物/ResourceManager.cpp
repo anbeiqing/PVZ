@@ -70,6 +70,9 @@ void ResourceManager::Initialize()
 	Load("sunflower", "res/animations/plants/sunflower.png", 483, 320, 24, 4, 6);
 	Load("pineapple", "res/animations/plants/pineapple.png", 450, 450, 25, 5, 5);
 	Load("pineapple_attack", "res/animations/plants/atlas.png", 360, 360, 16, 4, 4);
+	Load("doubleshooter", "res/animations/plants/doubleshooter.png", 483, 320, 24, 4, 6);
+	Load("mine", "res/animations/plants/mine.png", 75, 440, 8, 8, 1);
+	Load("boom", "res/animations/bullets/boom.png", 131, 92, 1, 1, 1);
 
 	//子弹
 	Load("pea", "res/animations/bullets/pea.png", 28, 28);
@@ -79,7 +82,10 @@ void ResourceManager::Initialize()
 	Load("normalwalk", "res/animations/zombies/normal/walk.png", 1000, 695, 46, 5, 10);
 	Load("normaldeath", "res/animations/zombies/die.png", 166, 1440, 10, 10, 1);
 	Load("normaleat", "res/animations/zombies/normal/eat.png", 1000, 556, 39, 4, 10);
-
+	Load("hatwalk", "res/animations/zombies/hat/walk.png", 97, 3024, 21, 21, 1);
+	Load("hateat", "res/animations/zombies/hat/eat.png", 95, 1584, 11, 11, 1);
+	Load("bucketwalk", "res/animations/zombies/bucket/walk.png", 1000, 695, 46, 5, 10);
+	Load("bucketeat", "res/animations/zombies/bucket/eat.png", 1000, 556, 39, 4, 10);
 	//奶娃
 	Load("naiwa", "res/animations/zombies/naiwa/naiwa.png", 1000, 695, 46, 5, 10);
 	Load("naieat", "res/animations/zombies/naiwa/quan.png", 800, 600, 30, 4, 8);
@@ -88,6 +94,11 @@ void ResourceManager::Initialize()
 	Load("guang", "res/animations/zombies/naiwa/guang.png", 1000, 120, 8, 1, 8);
 	//种子银行
 	Load("seedbank", "res/images/bar.png", 530, 91);
+	//铲子
+	Load("shovel", "res/images/scoop.png", 80, 80);
+	//结算画面
+	Load("failure", "res/images/failure.png", 564, 468);
+	Load("win", "res/images/win.png", 664, 536);
 
 	//卡片
 	Load("card1", "res/images/cards/card1.png", 54, 77);
@@ -95,7 +106,7 @@ void ResourceManager::Initialize()
 	Load("card3", "res/images/cards/card3.png", 54, 77);
 	Load("card4", "res/images/cards/card4.png", 54, 77);
 	Load("card5", "res/images/cards/card5.png", 54, 77);
-	Load("card6", "res/images/cards/card6.png", 54, 77);
+	Load("card6", "res/images/cards/card9.png", 54, 77);
 	Load("card7", "res/images/cards/card7.png", 54, 77);
 	Load("card8", "res/images/cards/card8.png", 54, 77);
 	Load("black", "res/images/cards/black.png", 54, 77);

@@ -40,6 +40,10 @@ public:
 
 	//所在行
 	int GetLane()const { return lane; }
+	//是否已死亡（血量为 0，正在播死亡动画）
+	bool IsDead()const { return blood <= 0; }
+	//碰撞盒的世界坐标（左上角），用于判断是否走到草坪左边
+	Vector2D GetBoxWorldPosition()const { return box->GetWorldPosition(); }
 	//创建后调用：按碰撞盒中心算出所在行并对齐到行中线
 	void InitRow();
 	//设置所在行并对齐 y（碰撞盒中心落在该行中线）

@@ -11,6 +11,8 @@
 #include"BattleController.h"
 #include"naiwa.h"
 #include"LawnGrid.h"
+#include"Bucketzombie.h"
+#include"Hatzombie.h"
 
 BattleLevel::BattleLevel()
 {
@@ -20,7 +22,7 @@ BattleLevel::BattleLevel()
 
 	
 	//CreateObject 内部是先 BeginPlay 再 SetLocalPosition，位置相关的行号必须在创建返回后再初始化
-	if (Zombie* zombie = GameStatics::CreateObject<Zombie>(Vector2D(500, 175)))zombie->InitRow();
+	if (HatZombie* zombie = GameStatics::CreateObject<HatZombie>(Vector2D(500, 175)))zombie->InitRow();
 	if (Naiwa* naiwa = GameStatics::CreateObject<Naiwa>(Vector2D(500, 125)))naiwa->InitRow();
 	
 }

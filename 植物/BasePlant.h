@@ -20,6 +20,8 @@ protected:
 public:
 	BasePlant();
 	void GetDamage(float dmg);
+	//铲除：立刻腾出格子并进入销毁流程（与被打死不同，没有死亡动画）
+	void Dig();
 	virtual void BeginPlay()override;
 	virtual void Activate();
 	bool IsPlanted()const { return planted; }

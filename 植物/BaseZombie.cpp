@@ -1,6 +1,7 @@
 #include "BaseZombie.h"
 #include"LawnGrid.h"
 #include"GameStatic.h"
+#include"BattleController.h"
 
 
 BaseZombie::BaseZombie()
@@ -52,6 +53,9 @@ void BaseZombie::GetDamage(float dmg)
 		eatingPlant = nullptr;
 		state = ZombieState::Standing;
 		ani->SetNode("die");
+		//击杀计数：通知战斗控制器（累计 20 个即胜利）
+		if (BattleController* pController = Cast<BattleController>(GameStatics::GetController()))
+			pController->OnZombieKilled();
 	}
 }
 
